@@ -104,7 +104,7 @@ nav a.active { font-weight: 500; }
 .sidebar-bottom { font-size: 10px; color: rgba(90,87,82,0.5); letter-spacing: 0.06em; line-height: 1.8; }
 
 /* ── MAIN ── */
-main { margin-left: 160px; margin-right: 72px; min-height: 100vh; }
+main { margin-left: 160px; margin-right: 0; min-height: 100vh; }
 
 /* ── PÀGINES ── */
 .page { display: none; padding: 56px 64px; min-height: 100vh; max-width: 1200px; margin: 0 auto; }
@@ -197,49 +197,64 @@ main { margin-left: 160px; margin-right: 72px; min-height: 100vh; }
   .site { grid-template-columns: 1fr; }
 }
 
-/* ── FILM STRIP (right) ── */
-.filmstrip {
-  position: fixed;
-  right: 0;
-  left: auto;
-  top: 0;
-  width: 72px;
+/* removed right-side decorative filmstrip per user request */
+/* topbar and products styles removed (shop reverted) */
+
+/* ── HORIZONTAL FILM-STRIP LAYOUT (pages) ── */
+.film-strip-wrapper {
+  overflow: hidden;
+  width: calc(100vw - 160px);
+  margin-left: 160px;
   height: 100vh;
-  background: #1a1714;
+}
+.film-strip-track {
   display: flex;
-  flex-direction: column;
-  align-items: center;
-  padding: 18px 8px;
-  z-index: 60;
-  color: rgba(255,255,255,0.12);
+  flex-direction: row;
+  align-items: stretch;
+  transition: transform 0.7s cubic-bezier(0.77, 0, 0.175, 1);
+  will-change: transform;
+  width: 100%;
 }
-.filmstrip::before, .filmstrip::after {
-  content: '';
+.strip-frame {
+  flex: 0 0 100%;
+  min-width: 100%;
+  box-sizing: border-box;
+  padding: 40px 64px;
+  display: block;
+  scroll-snap-align: center;
+  position: relative;
+  background: #ffffff;
+  color: var(--ink);
+  opacity: 0.95;
+  transform: none;
+  transition: box-shadow 240ms ease, transform 240ms ease, opacity 240ms ease;
+  overflow: auto;
+  box-shadow: 0 14px 40px rgba(15,12,10,0.06);
+  height: 100vh;
+}
+.strip-frame.active {
+  opacity: 1;
+  transform: translateZ(0);
+  box-shadow: 0 20px 60px rgba(15,12,10,0.08);
+}
+
+/* simplified Cargo.site-like frame styling */
+.strip-frame .frame-counter {
   position: absolute;
-  top: 0;
-  height: 100%;
-  width: 6px;
-  background: repeating-linear-gradient(
-    to bottom,
-    rgba(255,255,255,0.06) 0 4px,
-    transparent 4px 10px
-  );
+  top: 18px;
+  right: 28px;
+  font-size: 12px;
+  color: rgba(26,23,20,0.6);
+  background: transparent;
+  padding: 2px 6px;
+  border-radius: 2px;
+  font-variant-numeric: tabular-nums;
 }
-.filmstrip::before { left: 6px; }
-.filmstrip::after  { right: 6px; }
 
-.filmstrip .frames { display: flex; flex-direction: column; gap: 8px; margin-top: 12px; }
-.film-frame { width: 40px; height: 28px; border: 1px solid rgba(0,0,0,0.3); background: transparent; display:flex; flex-direction:column; align-items:center; justify-content:center; }
-.film-frame .frame-inner { width: 34px; height: 22px; }
-.film-frame .frame-number { font-size: 10px; color: rgba(255,255,255,0.18); margin-top: 4px; }
-
-.film-frame.exposed { border-color: rgba(200,197,190,0.5); background: rgba(200,197,190,0.08); }
-.film-frame.current { border-color: #9bc1f2; background: rgba(155,193,242,0.12); box-shadow: 0 2px 10px rgba(155,193,242,0.06); }
-.film-frame.current .frame-number { color: #9bc1f2; }
-
-.filmstrip-label { position: absolute; bottom: 12px; left: 50%; transform: translateX(-50%) rotate(-90deg); transform-origin: center; font-size: 10px; color: rgba(255,255,255,0.12); letter-spacing: 0.12em; }
+/* ensure inner content is constrained like Cargo */
+.strip-frame > * { max-width: 1100px; margin: 0 auto; }
 
 @media (max-width: 860px) {
-  .filmstrip { display: none; }
+  .strip-frame { flex: 0 0 100%; min-width: 100%; aspect-ratio: auto; padding: 32px 24px; }
+  .film-strip-track { scroll-snap-type: x mandatory; }
 }
-/* topbar and products styles removed (shop reverted) */

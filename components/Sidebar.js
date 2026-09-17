@@ -10,10 +10,10 @@ export default function Sidebar({ active = 'home' }) {
 
       <nav>
         <ul>
-          <li><a href="#home" id="nav-home" className={active==='home'? 'active':''}>Inici</a></li>
-          <li><a href="#serveis" id="nav-serveis" className={active==='serveis'? 'active':''}>Serveis</a></li>
-          <li><a href="#lab" id="nav-lab" className={active==='lab'? 'active':''}>El laboratori</a></li>
-          <li><a href="#contacte" id="nav-contacte" className={active==='contacte'? 'active':''}>Contacte</a></li>
+          <li><a href="#home" id="nav-home" className={active==='home'? 'active':''} onClick={(e)=>{e.preventDefault(); location.hash='home';}}>Inici</a></li>
+          <li><a href="#serveis" id="nav-serveis" className={active==='serveis'? 'active':''} onClick={(e)=>{e.preventDefault(); location.hash='serveis';}}>Serveis</a></li>
+          <li><a href="#lab" id="nav-lab" className={active==='lab'? 'active':''} onClick={(e)=>{e.preventDefault(); location.hash='lab';}}>El laboratori</a></li>
+          <li><a href="#contacte" id="nav-contacte" className={active==='contacte'? 'active':''} onClick={(e)=>{e.preventDefault(); location.hash='contacte';}}>Contacte</a></li>
         </ul>
       </nav>
 

@@ -16,21 +16,25 @@ export default function Home() {
     return () => window.removeEventListener('hashchange', update)
   }, [])
 
+  const PAGES = ['home','serveis','lab','contacte']
+
   return (
     <>
       <Head>
         <meta name="description" content="Carret — Laboratori de revelat i escanejat de pel·lícula analògica a Girona." />
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="true" />
-        <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Inter:wght@300;400;500&display=swap" rel="stylesheet" />
         <title>Carret — Laboratori de Fotografia</title>
       </Head>
 
       <Layout active={active}>
-        <a className="skip-link" href="#page-home">Salta al contingut</a>
+        <a className="skip-link" href="#home">Salta al contingut</a>
 
-        <div className={"page " + (active==='home' ? 'active' : '')} id="page-home">
-          <div className="home-grid">
+        <div className="film-strip-wrapper">
+          <div className="film-strip-track" style={{ transform: `translateX(-${PAGES.indexOf(active) * 100}%)` }}>
+
+            <div className={"strip-frame " + (active==='home' ? 'active' : '')} id="home">
+              <div className="emulsion-top">KODAK 400</div>
+              <div className="frame-counter">01 / 1A</div>
+              <div className="home-grid">
             <div className="home-cell home-cell-hero">
               <p className="home-eyebrow">Girona · Revelat analògic</p>
               <h1 className="home-title">Carret<br/><em>Filmlab</em></h1>
@@ -65,10 +69,12 @@ export default function Home() {
             </div>
 
           </div>
-        </div>
+            </div>
 
-        <div className={"page " + (active==='serveis' ? 'active' : '')} id="page-serveis">
-          <div className="page-header">
+            <div className={"strip-frame " + (active==='serveis' ? 'active' : '')} id="serveis">
+              <div className="emulsion-top">KODAK 400</div>
+              <div className="frame-counter">02 / 2A</div>
+              <div className="page-header">
             <h1 className="page-title">Serveis</h1>
             <p className="page-sub">Revelat i escanejat. Preus per carret.</p>
           </div>
@@ -150,10 +156,12 @@ export default function Home() {
               </table>
             </div>
           </div>
-        </div>
+            </div>
 
-        <div className={"page " + (active==='lab' ? 'active' : '')} id="page-lab">
-          <div className="page-header">
+            <div className={"strip-frame " + (active==='lab' ? 'active' : '')} id="lab">
+              <div className="emulsion-top">KODAK 400</div>
+              <div className="frame-counter">03 / 3A</div>
+              <div className="page-header">
             <h1 className="page-title">El laboratori</h1>
             <p className="page-sub">Com treballem i amb quines màquines.</p>
           </div>
@@ -202,10 +210,12 @@ export default function Home() {
               </div>
             </div>
           </div>
-        </div>
+            </div>
 
-        <div className={"page " + (active==='contacte' ? 'active' : '')} id="page-contacte">
-          <div className="page-header">
+            <div className={"strip-frame " + (active==='contacte' ? 'active' : '')} id="contacte">
+              <div className="emulsion-top">KODAK 400</div>
+              <div className="frame-counter">04 / 4A</div>
+              <div className="page-header">
             <h1 className="page-title">Contacte</h1>
             <p className="page-sub">Troba'ns a Girona.</p>
           </div>
@@ -247,6 +257,9 @@ export default function Home() {
                 <p style={{fontSize:11,color:'var(--muted)',letterSpacing:'0.08em',opacity:0.5}}>Mapa disponible aviat</p>
               </div>
             </div>
+          </div>
+            </div>
+
           </div>
         </div>
 

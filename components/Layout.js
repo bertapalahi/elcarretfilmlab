@@ -1,5 +1,4 @@
 import Sidebar from './Sidebar'
-import FilmStrip from './FilmStrip'
 
 export default function Layout({ children, active = 'home' }) {
   return (
@@ -8,7 +7,6 @@ export default function Layout({ children, active = 'home' }) {
       <main>
         {children}
       </main>
-      <FilmStrip currentPage={active} />
     </div>
   )
 }
