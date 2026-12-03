@@ -52,8 +52,8 @@ export default function Home() {
             <nav>
               <ul>
                 <li><a href="#home" onClick={(e) => handleNavClick(e, 'home')} className={active === 'home' ? 'active' : ''}>Inici</a></li>
-                <li><a href="#serveis" onClick={(e) => handleNavClick(e, 'serveis')} className={active === 'serveis' ? 'active' : ''}>Serveis & Preus</a></li>
-                <li><a href="#lab" onClick={(e) => handleNavClick(e, 'lab')} className={active === 'lab' ? 'active' : ''}>Laboratori</a></li>
+                <li><a href="#serveis" onClick={(e) => handleNavClick(e, 'serveis')} className={active === 'serveis' ? 'active' : ''}>Serveis</a></li>
+                <li><a href="#lab" onClick={(e) => handleNavClick(e, 'lab')} className={active === 'lab' ? 'active' : ''}>Comunitat</a></li>
                 <li><a href="#contacte" onClick={(e) => handleNavClick(e, 'contacte')} className={active === 'contacte' ? 'active' : ''}>Contacte</a></li>
               </ul>
             </nav>
@@ -65,7 +65,7 @@ export default function Home() {
           </div>
 
           <div className="sidebar-bottom">
-            41.9831° N, 2.8249° E<br />
+            Girona 2027<br />
             © {new Date().getFullYear()} CARRET
           </div>
         </aside>
@@ -85,16 +85,24 @@ export default function Home() {
                 <h1 className="frame-title">Carret<br/><em>Filmlab</em></h1>
                 
                 <p className="hero-description">
-                  Espai comunitari i laboratori de fotografia analògica. Revelat i escanejat professional de pel·lícula C-41, Blanc i Negre, E-6 i ECN-2 amb escàners Noritsu HS-1800 i Fuji Frontier SP-3000.
+                  El Carret vol esdevenir un espai comunitari, un punt de trobada 
+                  de referència per a la cultura visual a Girona i un laboratori 
+                  de fotografia analògica, defensant el valor de la fotografia 
+                  autèntica com a eina per documentar, celebrar i conservar el món real.
+
+                  Obrim les portes al mateix local on durant dues dècades la històrica 
+                  botiga Dicolor Foto va revelar les memòries de la ciutat. Un homenatge 
+                  al seu llegat comercial i humà, i una aposta per continuar fent de la 
+                  imatge un fil conductor del nostre entorn.
                 </p>
 
                 <div className="quick-links">
                   <a href="#serveis" onClick={(e) => handleNavClick(e, 'serveis')} className="quick-link-item">
-                    <span className="label">Processos & Químiques</span>
+                    <span className="label">Revelat d'imatges</span>
                     <span className="title">Veure Tarifes →</span>
                   </a>
                   <a href="#lab" onClick={(e) => handleNavClick(e, 'lab')} className="quick-link-item">
-                    <span className="label">Equipament Tècnic</span>
+                    <span className="label">Comunitat</span>
                     <span className="title">Com treballem →</span>
                   </a>
                 </div>
