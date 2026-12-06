@@ -1,4 +1,15 @@
-@import url('https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=DM+Serif+Display:ital@0;1&family=Inter:wght@400;500;600&display=swap');
+@font-face {
+  font-family: 'Lausanne';
+  src:
+    url('/fonts/Lausanne-300.ttf') format('truetype'),
+    url('/elcarretfilmlab/fonts/Lausanne-300.ttf') format('truetype');
+  font-weight: 300;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* Si el projecte es publica a GitHub Pages, descomenta aquesta alternativa:
+@font-face { font-family: 'Lausanne'; src: url('/elcarretfilmlab/fonts/Lausanne-300.ttf') format('truetype'); } */
 
 :root {
   /* Colors de marca */
@@ -61,6 +72,12 @@ aside {
   text-decoration: none;
   line-height: 0.95;
   display: block;
+}
+
+.logo img {
+  display: block;
+  width: 100%; /* Canviat a 100% per ajustar a la barra lateral */
+  height: auto;
 }
 
 .logo-sub {
@@ -333,7 +350,7 @@ nav a.active {
   position: fixed;
   top: 0; right: -380px;
   width: 380px; height: 100vh;
-  background: var(--bg);
+  background: var(--card-bg);
   border-left: 2px solid var(--dark);
   z-index: 100;
   padding: 32px 24px;
@@ -355,6 +372,41 @@ nav a.active {
   font-size: 11px;
   text-transform: uppercase;
   cursor: pointer;
+}
+
+/* Tipografia i color globals */
+body,
+button,
+input,
+textarea,
+select,
+* {
+  font-family: 'Lausanne', sans-serif !important;
+}
+
+.strip-frame,
+.strip-frame * {
+  color: #000 !important;
+}
+
+.cart-drawer,
+.cart-drawer * {
+  color: #000 !important;
+}
+
+h1,
+h2,
+h3,
+.frame-title,
+.frame-title em,
+.logo,
+.servei-nom,
+.home-title,
+.home-title em,
+.cell-title,
+.quick-link-item .title,
+.cart-drawer > div:first-child > div:first-child > span:first-child {
+  font-family: 'Times New Roman', Times, serif !important;
 }
 
 @media (max-width: 860px) {

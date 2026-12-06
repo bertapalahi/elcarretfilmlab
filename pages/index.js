@@ -46,7 +46,9 @@ export default function Home() {
       <div className="site">
         <aside>
           <div>
-            <a href="#home" onClick={(e) => handleNavClick(e, 'home')} className="logo">CARRET</a>
+            <a href="#home" onClick={(e) => handleNavClick(e, 'home')} className="logo" aria-label="Carret — inici">
+              <img src="logo.png" alt="Carret — Laboratori Fotogràfic" />
+            </a>
             <div className="logo-sub">FILMLAB · GIRONA</div>
 
             <nav>
@@ -86,14 +88,18 @@ export default function Home() {
                 
                 <p className="hero-description">
                   El Carret vol esdevenir un espai comunitari, un punt de trobada 
-                  de referència per a la cultura visual a Girona i un laboratori 
+                  de referència per a la cultura fotogràfica a Girona i un laboratori 
                   de fotografia analògica, defensant el valor de la fotografia 
                   autèntica com a eina per documentar, celebrar i conservar el món real.
 
-                  Obrim les portes al mateix local on durant dues dècades la històrica 
-                  botiga Dicolor Foto va revelar les memòries de la ciutat. Un homenatge 
-                  al seu llegat comercial i humà, i una aposta per continuar fent de la 
-                  imatge un fil conductor del nostre entorn.
+                  El que ens fa diferents és el concepte d’espai
+                  viu: un lloc on trobar-se i revisar negatius,
+                  aprendre amb cursos i tallers de revelat en
+                  cambra fosca, i participar en photowalks
+                  mensuals i exposicions de fotògrafs
+                  emergents. Volem ser el punt de trobada de
+                  la nova generació de creadors visuals de les
+                  comarques gironines.
                 </p>
 
                 <div className="quick-links">
