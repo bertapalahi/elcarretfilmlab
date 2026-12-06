@@ -1,14 +1,20 @@
 /** @type {import('next').NextConfig} */
-const repoName = 'elcarretfilmlab'; 
+const repoName = 'elcarretfilmlab';
+const isGitHubPages = process.env.GITHUB_PAGES === 'true';
 
 const nextConfig = {
   output: 'export',
   images: {
     unoptimized: true,
   },
-  // Necessari si la web es publica a https://<usuari>.github.io/<nom-del-repositori>/
-  basePath: `/${repoName}`,
-  assetPrefix: `/${repoName}/`,
+  ...(isGitHubPages
+    ? {
+        // Només cal aquesta ruta quan GitHub Pages serveix el projecte sota
+        // https://<usuari>.github.io/elcarretfilmlab/
+        basePath: `/${repoName}`,
+        assetPrefix: `/${repoName}/`,
+      }
+    : {}),
 };
 
 module.exports = nextConfig;
