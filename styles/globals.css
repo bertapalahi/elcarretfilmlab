@@ -20,8 +20,8 @@
   --silver: #98a0a6;
   
   /* Intercanvi de fons: Fons general fosc / Fotogrames clars */
-  --bg:      #401212; /* Ara el fons del canvas és el granate/fosc */
-  --card-bg: #e8e4df; /* Els fotogrames (frames) queden en crema/calç */
+  --bg:      #ffffff;
+  --card-bg: #ffffff;
   --ink:     #1a1714; /* Text foscor sobre crema */
   --muted:   #5a5752;
   --line:    #73392c;
@@ -61,7 +61,7 @@ aside {
   flex-direction: column;
   justify-content: space-between;
   background: var(--bg);
-  border-right: 1px solid rgba(140, 126, 81, 0.3);
+  border-right: 1px solid #d8d8d8;
   z-index: 50;
 }
 
@@ -100,7 +100,7 @@ nav ul {
 nav a {
   font-family: var(--mono);
   font-size: 11px;
-  color: var(--silver);
+  color: #000;
   text-decoration: none;
   padding: 4px 0;
   display: block;
@@ -110,8 +110,7 @@ nav a {
 
 nav a:hover,
 nav a.active {
-  color: var(--blue); /* Highlight blau sobre granate */
-  font-weight: 700;
+  color: #000;
 }
 
 .cart-trigger {
@@ -133,7 +132,7 @@ nav a.active {
 .sidebar-bottom {
   font-family: var(--mono);
   font-size: 9px;
-  color: var(--silver);
+  color: #000;
   line-height: 1.6;
 }
 
@@ -169,8 +168,8 @@ nav a.active {
 
   /* PERFORACIONS DE 35mm A DALT I A BAIX */
   background-image: 
-    radial-gradient(circle, var(--bg) 6px, transparent 7px),
-    radial-gradient(circle, var(--bg) 6px, transparent 7px);
+    radial-gradient(circle, #000 6px, transparent 7px),
+    radial-gradient(circle, #000 6px, transparent 7px);
   background-size: 32px 20px, 32px 20px;
   background-position: 0 12px, 0 calc(100% - 12px);
   background-repeat: repeat-x, repeat-x;
