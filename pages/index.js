@@ -128,7 +128,7 @@ export default function Home() {
               </div>
               
               <div className="inner-content">
-                <h1 style={{fontFamily:'DM Serif Display', fontSize:'42px', color:'var(--dark)'}}>Serveis & Preus</h1>
+                <h1 style={{fontFamily:'DM Serif Display', fontSize:'42px', color:'var(--dark)'}}>Serveis i Preus</h1>
                 <p style={{fontFamily:'var(--mono)', fontSize:'11px', color:'var(--gold)', marginBottom:'32px'}}>SELECCIONA LA MIDA D'ESCANEIG PER AFEGIR AL CARRET</p>
 
                 <div className="servei-header">

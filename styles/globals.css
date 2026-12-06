@@ -165,14 +165,6 @@ nav a.active {
   overflow-y: auto;
   border-right: 2px solid var(--dark);
   height: 100vh;
-
-  /* PERFORACIONS DE 35mm A DALT I A BAIX */
-  background-image: 
-    radial-gradient(circle, #000 6px, transparent 7px),
-    radial-gradient(circle, #000 6px, transparent 7px);
-  background-size: 32px 20px, 32px 20px;
-  background-position: 0 12px, 0 calc(100% - 12px);
-  background-repeat: repeat-x, repeat-x;
 }
 
 .inner-content {
@@ -324,7 +316,7 @@ nav a.active {
 .preus-taula td {
   font-size: 11px;
   padding: 10px 0;
-  border-bottom: 1px dotted rgba(115, 57, 44, 0.3);
+  border-bottom: 1px solid rgba(115, 57, 44, 0.2);
 }
 
 .add-btn {
