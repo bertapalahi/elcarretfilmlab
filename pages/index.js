@@ -83,34 +83,42 @@ export default function Home() {
               </div>
               
               <div className="inner-content">
-                <p className="cell-label">Girona · Laboratori Analògic</p>
-                <h1 className="frame-title">Carret<br/><em>Filmlab</em></h1>
-                
-                <p className="hero-description">
-                  El Carret vol esdevenir un espai comunitari, un punt de trobada 
-                  de referència per a la cultura fotogràfica a Girona i un laboratori 
-                  de fotografia analògica, defensant el valor de la fotografia 
-                  autèntica com a eina per documentar, celebrar i conservar el món real.
+                <div className="home-layout">
+                  <div className="home-copy">
+                    <p className="cell-label">Girona · Laboratori Fotogràfic</p>
+                    <h1 className="frame-title">Carret<br/><em>Filmlab</em></h1>
 
-                  El que ens fa diferents és el concepte d’espai
-                  viu: un lloc on trobar-se i revisar negatius,
-                  aprendre amb cursos i tallers de revelat en
-                  cambra fosca, i participar en photowalks
-                  mensuals i exposicions de fotògrafs
-                  emergents. Volem ser el punt de trobada de
-                  la nova generació de creadors visuals de les
-                  comarques gironines.
-                </p>
+                    <p className="hero-description">
+                      El Carret vol esdevenir un espai comunitari, un punt de trobada 
+                      de referència per a la cultura fotogràfica a Girona i un laboratori 
+                      de fotografia analògica, defensant el valor de la fotografia 
+                      autèntica com a eina per documentar, celebrar i conservar el món real.
 
-                <div className="quick-links">
-                  <a href="#serveis" onClick={(e) => handleNavClick(e, 'serveis')} className="quick-link-item">
-                    <span className="label">Revelat d'imatges</span>
-                    <span className="title">Veure Tarifes →</span>
-                  </a>
-                  <a href="#lab" onClick={(e) => handleNavClick(e, 'lab')} className="quick-link-item">
-                    <span className="label">Comunitat</span>
-                    <span className="title">Com treballem →</span>
-                  </a>
+                      El que ens fa diferents és el concepte d’espai
+                      viu: un lloc on trobar-se i revisar negatius,
+                      aprendre amb cursos i tallers de revelat en
+                      cambra fosca, i participar en photowalks
+                      mensuals i exposicions de fotògrafs
+                      emergents. Volem ser el punt de trobada de
+                      la nova generació de creadors visuals de les
+                      comarques gironines.
+                    </p>
+
+                    <div className="quick-links">
+                      <a href="#serveis" onClick={(e) => handleNavClick(e, 'serveis')} className="quick-link-item">
+                        <span className="label">Revelat d'imatges</span>
+                        <span className="title">Veure Tarifes →</span>
+                      </a>
+                      <a href="#lab" onClick={(e) => handleNavClick(e, 'lab')} className="quick-link-item">
+                        <span className="label">Comunitat</span>
+                        <span className="title">Com treballem →</span>
+                      </a>
+                    </div>
+                  </div>
+
+                  <figure className="home-photo">
+                    <img src="girona.jpg" alt="Vista de Girona des d'una terrassa" />
+                  </figure>
                 </div>
               </div>
 
@@ -128,34 +136,37 @@ export default function Home() {
               </div>
               
               <div className="inner-content">
-                <h1 style={{fontFamily:'DM Serif Display', fontSize:'42px', color:'var(--dark)'}}>Serveis i Preus</h1>
-                <p style={{fontFamily:'var(--mono)', fontSize:'11px', color:'var(--gold)', marginBottom:'32px'}}>SELECCIONA LA MIDA D'ESCANEIG PER AFEGIR AL CARRET</p>
+                <h1 style={{fontSize:'42px', color:'#000', marginBottom:'32px'}}>Serveis i Preus</h1>
 
-                <div className="servei-header">
-                  <span className="servei-nom">Color C-41</span>
-                  <span style={{fontFamily:'var(--mono)', fontSize:'10px', color:'var(--gold)'}}>NEGATIU COLOR</span>
-                </div>
-                <table className="preus-taula" style={{marginBottom:'32px'}}>
-                  <thead><tr><th>Mida</th><th>Preu</th><th>Acció</th></tr></thead>
-                  <tbody>
-                    <tr><td>M (Xarxes i Pantalla)</td><td>12 €</td><td><button className="add-btn" onClick={() => addToCart('Color C-41', 'M', 12)}>+ Afegir</button></td></tr>
-                    <tr><td>L (Impressió A4)</td><td>14 €</td><td><button className="add-btn" onClick={() => addToCart('Color C-41', 'L', 14)}>+ Afegir</button></td></tr>
-                    <tr><td>XL (Gran Format)</td><td>16 €</td><td><button className="add-btn" onClick={() => addToCart('Color C-41', 'XL', 16)}>+ Afegir</button></td></tr>
-                  </tbody>
-                </table>
+                <div className="service-grid">
+                  <article className="service-card">
+                    <h2>Revelat i impressió</h2>
+                    <div className="service-card-image"><img src="revelat.png" alt="Revelat i impressió" /></div>
+                    <p>Color C-41 i blanc i negre</p>
+                    <button className="add-btn" onClick={() => addToCart('Color C-41', 'M', 12)}>Afegir des de 12 €</button>
+                  </article>
 
-                <div className="servei-header">
-                  <span className="servei-nom">Blanc i Negre</span>
-                  <span style={{fontFamily:'var(--mono)', fontSize:'10px', color:'var(--gold)'}}>MONOCROM</span>
+                  <article className="service-card">
+                    <h2>Material fotogràfic</h2>
+                    <div className="service-card-image"><img src="botiga.jpeg" alt="Material fotogràfic" /></div>
+                    <p>Pel·lícules i formats disponibles</p>
+                    <button className="add-btn" onClick={() => addToCart('Material fotogràfic', 'M', 12)}>Consultar</button>
+                  </article>
+
+                  <article className="service-card">
+                    <h2>Tallers i cambra fosca</h2>
+                    <div className="service-card-image"><img src="cambra-fosca.png" alt="Tallers i cambra fosca" /></div>
+                    <p>Tallers i sessions guiades</p>
+                    <button className="add-btn" onClick={() => addToCart('Tallers i cambra fosca', 'Sessió', 18)}>Afegir</button>
+                  </article>
+
+                  <article className="service-card">
+                    <h2>Exposicions</h2>
+                    <div className="service-card-image"><img src="exposicions.png" alt="Exposicions" /></div>
+                    <p>Projectes i exposicions comunitàries</p>
+                    <button className="add-btn" onClick={() => addToCart('Exposició', 'Entrada', 0)}>Consultar</button>
+                  </article>
                 </div>
-                <table className="preus-taula">
-                  <thead><tr><th>Mida</th><th>Preu</th><th>Acció</th></tr></thead>
-                  <tbody>
-                    <tr><td>M (Xarxes i Pantalla)</td><td>14 €</td><td><button className="add-btn" onClick={() => addToCart('Blanc i Negre', 'M', 14)}>+ Afegir</button></td></tr>
-                    <tr><td>L (Impressió A4)</td><td>16 €</td><td><button className="add-btn" onClick={() => addToCart('Blanc i Negre', 'L', 16)}>+ Afegir</button></td></tr>
-                    <tr><td>XL (Gran Format)</td><td>18 €</td><td><button className="add-btn" onClick={() => addToCart('Blanc i Negre', 'XL', 18)}>+ Afegir</button></td></tr>
-                  </tbody>
-                </table>
               </div>
 
               <div className="emulsion-bottom">
@@ -172,9 +183,11 @@ export default function Home() {
               </div>
               
               <div className="inner-content">
-                <h1 style={{fontFamily:'DM Serif Display', fontSize:'42px', color:'var(--dark)'}}>El Laboratori</h1>
-                <p style={{fontFamily:'var(--mono)', fontSize:'12px', color:'var(--muted)', marginTop:'20px'}}>
-                  Noritsu HS-1800 i Fuji Frontier SP-3000 per a calibratge de pel·lícula professional.
+                <h1 style={{fontFamily:'DM Serif Display', fontSize:'42px', color:'var(--dark)'}}>Comunitat</h1>
+                <p style={{fontFamily:'var(--mono)', fontSize:'15px', color:'var(--muted)', marginTop:'20px'}}>
+                  Des del Carret volem fomentar una comunitat de fotògrafs aficionats i professionals, és per això
+                  que en aquest apartat anirem publicant els Workshops, Photowalks i exposicions que organitzem.
+                  També volem que sigui un espai de trobada i intercanvi d'idees, així que si tens algun projecte fotogràfic que vulguis compartir amb nosaltres, no dubtis a contactar-nos.
                 </p>
               </div>
 
@@ -202,7 +215,7 @@ export default function Home() {
               </div>
             </div>
 
-          </div>
+        </div>
         </div>
       </div>
 
